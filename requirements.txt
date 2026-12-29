@@ -24,7 +24,7 @@ transformers==4.55.2
 # vllm==0.8.4
 wandb
 swanlab
-packaging>=20.0
+packaging>=26.4
 uvicorn
 fastapi
 qwen-vl-utils[decord]
