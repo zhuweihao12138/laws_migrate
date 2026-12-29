@@ -1,0 +1,22 @@
+{
+  "source_commit": "d6403d669636a7e6857e4997096af6c850e71b03",
+  "fixture": "test_mixed_env_training._config with model_max_length=32768; no selector_valid_only or trajectory_logging",
+  "signatures": {
+    "grpo": {
+      "baseline": "3272c3a914978208a10340ab6bbce883c96af0d868c01e47ff8dd4f87fe92d3d",
+      "current": "04652dc39c0c4f53383392c042218c93752321e26ee74669c97e307a9491a418"
+    },
+    "observation": {
+      "baseline": "48cce899c3c5f3336a7d6cd8af79b054dac708c8f27658984990ce2a0fe6f128",
+      "current": "46575c740c78203dc42da3f750dfb7e9f8f6193474d7e0045f57d14b99412a8b"
+    },
+    "paw": {
+      "baseline": "63ac4ab9905440b29f9cc277658474d139cb967e7e4f64a403d59457ad7a29ce",
+      "current": "a170da1bc4fc7161844e28bfccb232441a6cb1375073c8711bd0a6b7e38383ac"
+    },
+    "weight_v1": {
+      "baseline": "5afeb7b34845b3223752284c45c38efc60d8a629b84961f418e5037ec2228001",
+      "current": "5afeb7b34845b3223752284c45c38efc60d8a629b84961f418e5037ec2228001"
+    }
+  }
+}

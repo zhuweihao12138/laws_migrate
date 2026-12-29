@@ -1,0 +1,138 @@
+defaults:
+  - ppo_trainer
+  - _self_
+
+# Joint mode: one global step updates ALFWorld and WebShop together.
+data:
+  train_files: ~/data/verl-agent-mixed/alfworld/text/train.parquet
+  val_files: ~/data/verl-agent-mixed/alfworld/text/test.parquet
+  train_batch_size: 8
+  val_batch_size: 128
+  max_prompt_length: 2048
+  max_response_length: 512
+  filter_overlong_prompts: True
+  truncation: error
+  return_raw_chat: True
+  dataloader_num_workers: 0
+
+algorithm:
+  adv_estimator: grpo
+  use_kl_in_reward: False
+  norm_adv_by_std_in_grpo: True
+
+actor_rollout_ref:
+  model:
+    use_remove_padding: True
+    enable_gradient_checkpointing: True
+  actor:
+    ppo_mini_batch_size: 256
+    ppo_micro_batch_size_per_gpu: 32
+    use_kl_loss: True
+    kl_loss_coef: 0.001
+    kl_loss_type: low_var_kl
+    entropy_coeff: 0.001
+    use_invalid_action_penalty: True
+    invalid_action_penalty_coef: 0.1
+    optim:
+      lr: 1e-6
+    fsdp_config:
+      param_offload: False
+      optimizer_offload: False
+  rollout:
+    log_prob_micro_batch_size_per_gpu: 32
+    tensor_model_parallel_size: 1
+    gpu_memory_utilization: 0.4
+    enable_chunked_prefill: False
+    enforce_eager: False
+    free_cache_engine: False
+    # Engine allocation covers both tasks; request limits remain task-specific.
+    max_model_len: 4608
+    val_kwargs:
+      temperature: 0.4
+      do_sample: True
+  ref:
+    log_prob_micro_batch_size_per_gpu: 32
+    fsdp_config:
+      param_offload: False
+
+env:
+  seed: 0
+  rollout:
+    n: 8
+  mixed:
+    enabled: True
+    update_mode: joint
+    task_order: [alfworld, webshop]
+    tasks:
+      alfworld:
+        data:
+          val_files: ~/data/verl-agent-mixed/alfworld/text/test.parquet
+          val_batch_size: 128
+          max_prompt_length: 2048
+          max_response_length: 512
+        env:
+          env_name: alfworld/AlfredTWEnv
+          max_steps: 50
+          resources_per_worker:
+            num_cpus: 0.1
+          alfworld:
+            envs_per_worker: 1
+            val_envs_per_worker: 2
+        actor_rollout_ref:
+          actor:
+            ppo_mini_batch_size: 256
+            observation_prediction:
+              enabled: null
+            ppo_micro_batch_size_per_gpu: 32
+          rollout:
+            prompt_length: 2048
+            response_length: 512
+            log_prob_micro_batch_size_per_gpu: 32
+          ref:
+            log_prob_micro_batch_size_per_gpu: 32
+      webshop:
+        data:
+          val_files: ~/data/verl-agent-mixed/webshop/text/test.parquet
+          val_batch_size: 128
+          max_prompt_length: 4096
+          max_response_length: 512
+        env:
+          env_name: Webshop
+          max_steps: 15
+          resources_per_worker:
+            num_cpus: 0.5
+            runtime_env:
+              conda: verl-agent-webshop
+          webshop:
+            envs_per_worker: 8
+            fix_goal_split: True
+        actor_rollout_ref:
+          actor:
+            ppo_mini_batch_size: 64
+            observation_prediction:
+              enabled: null
+            ppo_micro_batch_size_per_gpu: 8
+          rollout:
+            prompt_length: 4096
+            response_length: 512
+            log_prob_micro_batch_size_per_gpu: 16
+          ref:
+            log_prob_micro_batch_size_per_gpu: 16
+
+trainer:
+  total_epochs: 320
+  test_freq: 20
+  test_before_interval: False
+  save_freq: 20
+  temp_save_freq: 10
+  max_actor_ckpt_to_keep: 5
+  critic_warmup: 0
+  logger: [console]
+  project_name: verl_agent_alfworld_webshop_qwen2.5_1.5b
+  n_gpus_per_node: 2
+  nnodes: 1
+  ray_wait_register_center_timeout: 1800
+  val_before_train: False
+
+ray_init:
+  num_cpus: 64

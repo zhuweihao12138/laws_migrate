@@ -1,0 +1,33 @@
+# requirements.txt records the full set of dependencies for development
+accelerate
+codetiming
+datasets
+dill
+# flash-attn
+hydra-core
+liger-kernel
+# Keep the scientific Python stack on NumPy 1.x. Gym 0.24 and the WebShop
+# search dependencies are not compatible with NumPy 2.x.
+numpy==1.26.4
+pandas
+peft
+pyarrow>=19.0.0
+pybind11
+pylatexenc
+pre-commit
+ray[default]
+# tensordict<=0.6.2
+tensordict<=0.10.0
+torchdata
+# transformers==4.51.1
+transformers==4.55.2
+# vllm==0.8.4
+wandb
+swanlab
+packaging>=20.0
+uvicorn
+fastapi
+qwen-vl-utils[decord]
+cachetools
+openai
+msgspec

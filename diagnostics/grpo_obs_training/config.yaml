@@ -1,0 +1,36 @@
+training_config: ppo_alfworld_webshop_mixed
+model: /mnt/Datasets/Opensource_pretrained_models/Qwen2.5-1.5B-Instruct
+seed: 0
+steps: 200
+overrides:
+  data.train_files: datasets/data/verl-agent-mixed/alfworld/text/train.parquet
+  data.val_files: datasets/data/verl-agent-mixed/alfworld/text/test.parquet
+  data.dataloader_num_workers: 0
+  data.truncation: error
+  env.mixed.tasks.alfworld.data.val_files: datasets/data/verl-agent-mixed/alfworld/text/test.parquet
+  env.mixed.tasks.webshop.data.val_files: datasets/data/verl-agent-mixed/webshop/text/test.parquet
+  env.mixed.tasks.webshop.env.webshop.fix_goal_split: true
+  actor_rollout_ref.rollout.gpu_memory_utilization: 0.5
+  actor_rollout_ref.rollout.temperature: 1.0
+  actor_rollout_ref.rollout.free_cache_engine: false
+  actor_rollout_ref.actor.observation_prediction.loss_coefficient: 1.0
+  actor_rollout_ref.actor.paw.enabled: false
+  actor_rollout_ref.actor.paw.use_weight.enabled: false
+  trainer.logger: [console, swanlab]
+  trainer.project_name: grpo_obs_training_diagnosis
+  trainer.test_freq: 20
+  trainer.test_before_interval: true
+  trainer.save_freq: 20
+  trainer.max_actor_ckpt_to_keep: 5
+  trainer.val_before_train: false
+  trainer.val_seeds: [0]
+  ray_init.num_cpus: 64
+trainer:
+  observation_diagnostics:
+    enabled: false
+    probe_dir: outputs/observation_interference/main/common_probe
+    reference_run: null
+    probe_rows: 64
+    gradient_interval: 10
+    window_steps: 20
+    gap_threshold: 0.1

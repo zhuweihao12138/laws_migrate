@@ -1,0 +1,299 @@
+3.10.21
+conda _libgcc_mutex 0.1 main
+conda _openmp_mutex 5.1 52_gnu
+conda bzip2 1.0.8 h5eee18b_6
+conda ca-certificates 2026.8.13 h06a4308_0
+conda ld_impl_linux-64 2.44 h9e0c5a2_3
+conda libblas 3.11.0 11_h4a7cf45_openblas
+conda libexpat 2.8.4 h7354ed3_0
+conda libffi 3.4.8 h06d3fd0_3
+conda libgcc 15.2.0 h69a1729_8
+conda libgcc-ng 15.2.0 h166f726_8
+conda libgfortran 15.2.0 h69a702a_20
+conda libgfortran5 15.2.0 h68bc16d_20
+conda libnsl 2.0.0 h5eee18b_0
+conda libopenblas 0.3.34 pthreads_h94d23a6_0
+conda libstdcxx 15.2.0 h39759b7_8
+conda libuuid 1.41.5 h5eee18b_0
+conda libxcb 1.17.0 h9b100fa_0
+conda libzlib 1.3.2 h47b2149_0
+conda ncurses 6.6 hfaaeb4e_0
+conda openssl 3.5.8 h1b28b03_0
+conda pip 26.2.1 pyhc872135_0
+conda pthread-stubs 0.3 h47b2149_2
+conda python 3.10.21 h17756b0_0
+conda readline 8.3 hc2a1206_0
+conda setuptools 83.0.0 py310h06a4308_0
+conda sqlite 3.53.4 h795bf6d_0
+conda tk 8.6.15 h54e0aa7_0
+conda tzdata 2026c he532380_0
+conda wheel 0.47.0 py310h06a4308_0
+conda xorg-libx11 1.8.13 h65de747_0
+conda xorg-libxau 1.0.12 h9b100fa_0
+conda xorg-libxdmcp 1.1.5 h9b100fa_0
+conda xorg-xorgproto 2025.1 h47b2149_0
+conda xz 5.8.2 h448239c_0
+conda zlib 1.3.2 h47b2149_0
+python Farama-Notifications 0.0.6
+python Jinja2 3.1.6
+python MarkupSafe 3.0.3
+python PyYAML 6.0.3
+python Pygments 2.21.0
+python TatSu 5.8.3
+python accelerate 1.15.0
+python agent-detector 2.0.0
+python aiohappyeyeballs 2.7.1
+python aiohttp 3.14.3
+python aiohttp-cors 0.8.1
+python aiosignal 1.4.0
+python alfworld 0.4.2
+python annotated-doc 0.0.5
+python annotated-types 0.8.0
+python antlr4-python3-runtime 4.9.3
+python anyio 4.15.1
+python astor 0.8.1
+python async-timeout 5.0.1
+python attrs 26.1.0
+python av 17.1.0
+python blake3 1.0.9
+python blis 1.3.3
+python cachetools 7.2.0
+python catalogue 2.0.10
+python cbor2 6.1.4
+python certifi 2026.7.22
+python cffi 2.1.1
+python cfgv 3.5.0
+python charset-normalizer 3.5.1
+python click 8.5.0
+python cloudpathlib 0.26.0
+python cloudpickle 3.1.2
+python codetiming 1.4.0
+python colorful 0.5.8
+python compressed-tensors 0.11.0
+python confection 1.3.3
+python contourpy 1.3.2
+python cryptography 50.0.1
+python cuda-pathfinder 1.8.2
+python cupy-cuda12x 14.2.0
+python cycler 0.12.1
+python cymem 2.0.13
+python datasets 5.0.1
+python decord 0.6.0
+python depyf 0.19.0
+python detect-installer 0.2.1
+python dill 0.4.1
+python diskcache 5.6.3
+python distlib 0.4.3
+python dnspython 2.8.0
+python einops 0.8.2
+python email-validator 2.3.0
+python exceptiongroup 1.3.1
+python faiss 1.14.1
+python fast_downward_textworld 20.6.4
+python fastapi 0.141.1
+python fastapi-cli 0.0.32
+python fastapi-cloud-cli 0.26.0
+python fastar 0.12.0
+python filelock 3.32.7
+python flash_attn 2.8.3
+python fonttools 4.65.0
+python frozendict 2.4.7
+python frozenlist 1.8.0
+python fsspec 2026.6.0
+python func_timeout 4.3.5
+python gguf 0.19.0
+python google-api-core 2.38.0
+python google-auth 2.58.0
+python googleapis-common-protos 1.75.3
+python grpcio 1.84.0
+python gym 0.26.2
+python gym-notices 0.1.0
+python gymnasium 0.29.1
+python h11 0.16.0
+python hashids 1.3.1
+python hf-xet 1.6.0
+python httpcore 1.0.9
+python httpcore2 2.13.0
+python httptools 0.8.0
+python httpx 0.28.1
+python httpx2 2.13.0
+python huggingface_hub 0.36.2
+python hydra-core 1.3.7
+python identify 2.6.19
+python idna 3.20
+python importlib_metadata 9.0.1
+python iniconfig 2.3.0
+python interegular 0.3.3
+python jericho 3.3.1
+python jiter 0.17.0
+python jsonschema 4.26.0
+python jsonschema-specifications 2025.9.1
+python kiwisolver 1.5.1
+python lark 1.2.2
+python liger_kernel 0.8.3
+python llguidance 0.7.30
+python llvmlite 0.44.0
+python lm-format-enforcer 0.11.3
+python markdown-it-py 4.2.0
+python matplotlib 3.10.9
+python mdurl 0.1.2
+python mementos 1.3.1
+python mistral_common 1.11.7
+python modelscope-hub 0.4.6
+python more-itertools 11.1.0
+python mpmath 1.3.0
+python msgpack 1.2.2
+python msgspec 0.21.1
+python multidict 6.9.0
+python multiprocess 0.70.19
+python murmurhash 1.0.15
+python networkx 3.4.2
+python ninja 1.13.2
+python nodeenv 1.10.0
+python numba 0.61.2
+python numpy 2.2.6
+python nvidia-cublas-cu12 12.9.1.4
+python nvidia-cuda-cupti-cu12 12.9.79
+python nvidia-cuda-nvrtc-cu12 12.9.86
+python nvidia-cuda-runtime-cu12 12.9.79
+python nvidia-cudnn-cu12 9.10.2.21
+python nvidia-cufft-cu12 11.4.1.4
+python nvidia-cufile-cu12 1.14.1.1
+python nvidia-curand-cu12 10.3.10.19
+python nvidia-cusolver-cu12 11.7.5.82
+python nvidia-cusparse-cu12 12.5.10.65
+python nvidia-cusparselt-cu12 0.7.1
+python nvidia-ml-py 13.615.71
+python nvidia-nccl-cu12 2.27.3
+python nvidia-nvjitlink-cu12 12.9.86
+python nvidia-nvtx-cu12 12.9.79
+python omegaconf 2.3.1
+python openai 3.16.2
+python openai-harmony 0.0.8
+python opencensus 0.11.4
+python opencensus-context 0.1.3
+python opencv-python-headless 5.0.0.93
+python opentelemetry-api 1.44.0
+python opentelemetry-exporter-otlp-proto-common 1.44.0
+python opentelemetry-exporter-otlp-proto-http 1.44.0
+python opentelemetry-exporter-prometheus 0.65b0
+python opentelemetry-proto 1.44.0
+python opentelemetry-sdk 1.44.0
+python opentelemetry-semantic-conventions 0.65b0
+python orjson 3.12.0
+python outlines_core 0.2.11
+python packaging 25.0
+python pandas 2.3.3
+python partial-json-parser 0.2.1.1.post7
+python peft 0.21.0
+python pillow 12.3.0
+python pip 26.2.1
+python platformdirs 4.11.11
+python pluggy 1.6.0
+python pre_commit 4.6.2
+python preshed 3.0.13
+python prettytable 3.18.0
+python prometheus-fastapi-instrumentator 8.1.0
+python prometheus_client 0.26.0
+python prompt_toolkit 3.0.53
+python propcache 0.5.4
+python proto-plus 1.28.4
+python protobuf 6.33.6
+python psutil 7.2.2
+python pwinput 1.0.3
+python py-cpuinfo 9.0.0
+python py-spy 0.4.2
+python pyarrow 25.0.1
+python pyasn1 0.6.4
+python pyasn1_modules 0.4.2
+python pybase64 1.5.0
+python pybind11 3.1.0
+python pycountry 26.2.16
+python pycparser 3.0
+python pydantic 2.13.5
+python pydantic-extra-types 2.11.1
+python pydantic-settings 2.15.0
+python pydantic_core 2.46.5
+python pyecharts 2.1.0
+python pylatexenc 2.11
+python pyparsing 3.3.3
+python pyroaring 1.0.3
+python pytest 9.1.1
+python python-dateutil 2.9.0.post0
+python python-discovery 1.6.1
+python python-dotenv 1.2.3
+python python-json-logger 4.2.0
+python python-multipart 0.0.32
+python pytz 2026.3.post1
+python pyvers 0.1.0
+python pyzmq 27.2.0
+python qwen-vl-utils 0.0.14
+python ray 2.50.0
+python referencing 0.37.0
+python regex 2026.9.10
+python requests 2.34.2
+python rich 15.0.0
+python rich-toolkit 0.20.5
+python rignore 0.8.1
+python rpds-py 0.30.0
+python safetensors 0.8.0
+python scipy 1.15.3
+python sentencepiece 0.2.2
+python sentry-sdk 2.69.2
+python setproctitle 1.3.7
+python setuptools 83.0.0
+python shellingham 1.5.4
+python simplejson 4.2.0
+python six 1.17.0
+python skyrl-gym 0.1.1
+python smart_open 8.0.1
+python sniffio 1.3.1
+python soundfile 0.14.0
+python soxr 1.1.0
+python spacy 3.8.16
+python spacy-legacy 3.0.12
+python spacy-loggers 1.0.5
+python srsly 2.5.4
+python stable_baselines3 2.6.0
+python starlette 1.6.0
+python swanlab 0.10.1
+python sympy 1.14.0
+python tensordict 0.10.0
+python termcolor 3.3.0
+python textworld 1.7.0
+python thinc 8.3.13
+python tiktoken 0.14.0
+python tokenizers 0.21.4
+python tomli 2.4.1
+python torch 2.8.0+cu129
+python torchaudio 2.8.0
+python torchdata 0.11.0
+python torchvision 0.23.0+cu129
+python tqdm 4.70.1
+python transformers 4.55.2
+python triton 3.4.0
+python truststore 0.10.4
+python typer 0.27.2
+python typing-inspection 0.4.4
+python typing_extensions 4.16.0
+python tzdata 2026.4
+python urllib3 2.8.0
+python uvicorn 0.53.0
+python uvloop 0.22.1
+python verl 0.3.1.dev0
+python virtualenv 21.9.0
+python vllm 0.11.0+cu129
+python wandb 0.30.0
+python wasabi 1.1.3
+python watchdog 6.0.0
+python watchfiles 1.2.0
+python wcwidth 0.9.1
+python weasel 1.0.0
+python websockets 16.1.1
+python wheel 0.47.0
+python wrapt 2.4.1
+python xformers 0.0.32.post1
+python xgrammar 0.1.25
+python xxhash 4.0.1
+python yarl 1.25.1
+python zipp 4.1.0

@@ -1,0 +1,151 @@
+defaults:
+  - ppo_trainer
+  - _self_
+
+data:
+  train_files: datasets/data/verl-agent-mixed/alfworld/text/train.parquet
+  val_files: datasets/data/verl-agent-mixed/alfworld/text/test.parquet
+  train_batch_size: 8
+  val_batch_size: 128
+  max_prompt_length: 2048
+  max_response_length: 512
+  filter_overlong_prompts: True
+  truncation: error
+  return_raw_chat: True
+  dataloader_num_workers: 0
+
+algorithm:
+  adv_estimator: grpo
+  use_kl_in_reward: False
+  norm_adv_by_std_in_grpo: True
+
+actor_rollout_ref:
+  model:
+    use_remove_padding: True
+    enable_gradient_checkpointing: True
+  actor:
+    ppo_mini_batch_size: 256
+    ppo_micro_batch_size_per_gpu: 32
+    ppo_epochs: 1
+    use_kl_loss: True
+    kl_loss_coef: 0.001
+    kl_loss_type: low_var_kl
+    entropy_coeff: 0.001
+    use_invalid_action_penalty: True
+    invalid_action_penalty_coef: 0.1
+    observation_prediction:
+      enabled: False
+    paw:
+      enabled: False
+      use_weight:
+        enabled: False
+    gradient_diagnostics:
+      enabled: True
+    optim:
+      lr: 1e-6
+      lr_warmup_steps_ratio: 0.1
+    fsdp_config:
+      param_offload: False
+      optimizer_offload: False
+  rollout:
+    name: vllm
+    n: 1
+    log_prob_micro_batch_size_per_gpu: 32
+    tensor_model_parallel_size: 1
+    gpu_memory_utilization: 0.4
+    enable_chunked_prefill: False
+    enforce_eager: False
+    free_cache_engine: False
+    max_model_len: 4608
+    val_kwargs:
+      temperature: 0.4
+      do_sample: True
+  ref:
+    log_prob_micro_batch_size_per_gpu: 32
+    fsdp_config:
+      param_offload: True
+
+env:
+  seed: 0
+  rollout:
+    n: 8
+  mixed:
+    enabled: True
+    update_mode: joint
+    task_order: [alfworld, search]
+    tasks:
+      alfworld:
+        data:
+          val_batch_size: 128
+          max_prompt_length: 2048
+          max_response_length: 512
+        env:
+          env_name: alfworld/AlfredTWEnv
+          max_steps: 50
+          history_length: 2
+          resources_per_worker:
+            num_cpus: 0.1
+          alfworld:
+            envs_per_worker: 4
+            val_envs_per_worker: 4
+        actor_rollout_ref:
+          actor:
+            ppo_mini_batch_size: 256
+            ppo_micro_batch_size_per_gpu: 32
+          rollout:
+            prompt_length: 2048
+            response_length: 512
+            log_prob_micro_batch_size_per_gpu: 32
+          ref:
+            log_prob_micro_batch_size_per_gpu: 32
+      search:
+        data:
+          train_files: data/searchR1_processed_direct/train.parquet
+          train_batch_size: 128
+          val_files: data/searchR1_processed_direct/test.parquet
+          val_batch_size: 512
+          max_prompt_length: 4096
+          max_response_length: 512
+          truncation: left
+        env:
+          env_name: search
+          max_steps: 4
+          history_length: 4
+          rollout:
+            n: 5
+          search:
+            search_url: http://127.0.0.1:5050/retrieve
+        actor_rollout_ref:
+          actor:
+            ppo_mini_batch_size: 512
+            ppo_micro_batch_size_per_gpu: 1
+            entropy_coeff: 0
+            invalid_action_penalty_coef: 0.01
+          rollout:
+            prompt_length: 4096
+            response_length: 512
+            log_prob_micro_batch_size_per_gpu: 1
+            val_kwargs:
+              temperature: 0
+              do_sample: False
+          ref:
+            log_prob_micro_batch_size_per_gpu: 1
+
+trainer:
+  total_epochs: 320
+  total_training_steps: 320
+  test_freq: 60
+  test_before_interval: False
+  save_freq: 60
+  temp_save_freq: 10
+  max_actor_ckpt_to_keep: 5
+  critic_warmup: 0
+  logger: [console]
+  project_name: verl_agent_alfworld_search_qwen2.5_1.5b
+  n_gpus_per_node: 2
+  nnodes: 1
+  ray_wait_register_center_timeout: 1800
+  val_before_train: False
+
+ray_init:
+  num_cpus: 64

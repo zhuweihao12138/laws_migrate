@@ -1,0 +1,52 @@
+{
+  "action_grpo": {
+    "project": "verl_agent_alfworld_webshop_qwen2.5_1.5b",
+    "workspace": "zhuweihao12138",
+    "name": "grpo_alfworld_webshop_20261015_220216",
+    "id": "ioehg57z",
+    "started_at_utc": "2026-10-15T14:09:37.669188Z",
+    "source": "swanlog/run-20261015_220937-ioehg57z/run-ioehg57z.swanlab",
+    "source_sha256": "b6f328311f438dc107b8fe886d17839ea7f69a8f8c70ae9330197be0278e97d2",
+    "console": "outputs/verl_agent_alfworld_webshop_qwen2.5_1.5b/grpo_alfworld_webshop_20261015_220216/20261015_220216/train.log",
+    "crosschecked_scalar_values": 2912,
+    "validation_points": 16,
+    "training_points": 320,
+    "last_training_step": 320,
+    "observation_prediction": {
+      "enabled": false,
+      "loss_coefficient": 1.0
+    },
+    "paw_enabled": false,
+    "test_freq": 20,
+    "mixed_enabled": true,
+    "mixed_task_names": [
+      "alfworld",
+      "webshop"
+    ]
+  },
+  "action_grpo_obs_ce": {
+    "project": "verl_agent_alfworld_webshop_qwen2.5_1.5b",
+    "workspace": "zhuweihao12138",
+    "name": "grpo_obs_alfworld_webshop_20261014_163313",
+    "id": "3bpvz1q8",
+    "started_at_utc": "2026-10-14T08:39:36.539688Z",
+    "source": "swanlog/run-20261014_163936-3bpvz1q8/run-3bpvz1q8.swanlab",
+    "source_sha256": "d41fd042f406dfc2a784495c322de4c56dfd03841acc7053b209add419872c61",
+    "console": "outputs/verl_agent_alfworld_webshop_qwen2.5_1.5b/grpo_obs_alfworld_webshop_20261014_163313/20261014_163313/train.log",
+    "crosschecked_scalar_values": 3185,
+    "validation_points": 14,
+    "training_points": 287,
+    "last_training_step": 287,
+    "observation_prediction": {
+      "enabled": true,
+      "loss_coefficient": 1.0
+    },
+    "paw_enabled": false,
+    "test_freq": 20,
+    "mixed_enabled": true,
+    "mixed_task_names": [
+      "alfworld",
+      "webshop"
+    ]
+  }
+}

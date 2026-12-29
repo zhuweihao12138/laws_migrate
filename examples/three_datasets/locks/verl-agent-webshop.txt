@@ -1,0 +1,261 @@
+3.10.21
+conda _libgcc_mutex 0.1 main
+conda _openmp_mutex 5.1 52_gnu
+conda _x86_64-microarch-level 4 3_zen4
+conda alsa-lib 1.2.16.1 h7cc23a3_1
+conda bzip2 1.0.8 h5eee18b_6
+conda ca-certificates 2026.8.13 h06a4308_0
+conda cairo 1.18.4 h44eff21_0
+conda expat 2.8.4 h7354ed3_0
+conda faiss 1.14.3 py310h0d24521_301_cpu
+conda faiss-cpu 1.14.3 h0ce401c_301
+conda font-ttf-dejavu-sans-mono 2.37 hab24e00_0
+conda font-ttf-inconsolata 3.000 h77eed37_0
+conda font-ttf-source-code-pro 2.038 h77eed37_0
+conda font-ttf-ubuntu 0.83 h77eed37_3
+conda fontconfig 2.15.0 h2c49b7f_0
+conda fonts-conda-ecosystem 1 0
+conda fonts-conda-forge 1 hc364b38_1
+conda freetype 2.14.3 ha770c72_2
+conda giflib 5.2.2 ha257d8a_1
+conda graphite2 1.3.15 h54a6638_1
+conda harfbuzz 12.3.0 h79d275a_1
+conda icu 73.1 h6a678d5_0
+conda intel-openmp 2025.0.0 h06a4308_1172
+conda keyutils 1.6.3 h7cc23a3_1
+conda krb5 1.22.2 hbc21106_2
+conda lcms2 2.19.1 h9073bf1_3
+conda ld_impl_linux-64 2.44 h9e0c5a2_3
+conda lerc 4.1.0 hdb68285_0
+conda libblas 3.11.0 11_h4a7cf45_openblas
+conda libcblas 3.11.0 11_h0358290_openblas
+conda libcups 2.3.3 h7a8fb5f_6
+conda libdeflate 1.22 hb9d3cd8_0
+conda libedit 3.1.20250104 pl5321h373387f_1
+conda libexpat 2.8.4 h7354ed3_0
+conda libfaiss 1.14.3 h2d273e6_301_cpu
+conda libffi 3.4.8 h06d3fd0_3
+conda libfreetype 2.14.3 ha770c72_2
+conda libfreetype6 2.14.3 h5e6c136_2
+conda libgcc 15.2.0 h69a1729_8
+conda libgcc-ng 15.2.0 h166f726_8
+conda libgfortran 15.2.0 h69a702a_20
+conda libgfortran5 15.2.0 h68bc16d_20
+conda libglib 2.86.0 h1fed272_0
+conda libhwloc 2.12.1 default_hf1bbc79_1000
+conda libiconv 1.18 h0cb94f2_3
+conda libjpeg-turbo 3.2.0 hb03c661_1
+conda liblapack 3.11.0 11_h47877c9_openblas
+conda libnsl 2.0.0 h5eee18b_0
+conda libopenblas 0.3.34 pthreads_h94d23a6_0
+conda libpng 1.6.58 h922cc85_1
+conda libstdcxx 15.2.0 h39759b7_8
+conda libstdcxx-ng 15.2.0 hc03a8fd_8
+conda libtiff 4.7.2 h2b43d3b_0
+conda libuuid 1.41.5 h5eee18b_0
+conda libwebp-base 1.6.0 hd42ef1d_1
+conda libxcb 1.17.0 h9b100fa_0
+conda libxml2 2.13.9 h2c43086_0
+conda libzlib 1.3.2 h47b2149_0
+conda mkl 2025.0.0 h6d8faa4_942
+conda ncurses 6.6 hfaaeb4e_0
+conda numpy 2.2.6 py310hefbff90_0
+conda openjdk 11.0.29 h777afb3_0
+conda openssl 3.6.4 h781a0a9_0
+conda packaging 26.3 py310h06a4308_0
+conda pcre2 10.46 h1321c63_0
+conda pip 26.2.1 pyhc872135_0
+conda pixman 0.46.4 h54a6638_3
+conda pthread-stubs 0.3 h47b2149_2
+conda python 3.10.21 h17756b0_0
+conda python_abi 3.10 2_cp310
+conda readline 8.3 hc2a1206_0
+conda setuptools 83.0.0 py310h06a4308_0
+conda sqlite 3.53.4 h795bf6d_0
+conda tbb 2022.3.0 h698db13_0
+conda tbb-devel 2022.3.0 h698db13_0
+conda tk 8.6.15 h54e0aa7_0
+conda tzdata 2026c he532380_0
+conda wheel 0.47.0 py310h06a4308_0
+conda xorg-libice 1.1.2 h280c20c_0
+conda xorg-libsm 1.2.6 h984eb1c_1
+conda xorg-libx11 1.8.13 h65de747_0
+conda xorg-libxau 1.0.12 h9b100fa_0
+conda xorg-libxdmcp 1.1.5 h9b100fa_0
+conda xorg-libxext 1.3.7 h7cc23a3_1
+conda xorg-libxfixes 6.0.2 h7cc23a3_1
+conda xorg-libxi 1.8.3 h7cc23a3_1
+conda xorg-libxrandr 1.5.5 h7cc23a3_1
+conda xorg-libxrender 0.9.12 hb03c661_1
+conda xorg-libxt 1.3.1 h7cc23a3_1
+conda xorg-libxtst 1.2.5 h7cc23a3_4
+conda xorg-xorgproto 2025.1 h47b2149_0
+conda xz 5.8.2 h448239c_0
+conda zlib 1.3.2 h47b2149_0
+conda zstd 1.5.7 hb78ec9c_7
+python Cython 3.3.0
+python Flask 2.1.2
+python Jinja2 3.1.6
+python MarkupSafe 2.1.5
+python PySocks 1.7.1
+python PyYAML 6.0.2
+python Pygments 2.21.0
+python Werkzeug 2.1.0
+python accelerate 1.15.0
+python aiofiles 23.2.1
+python altair 5.5.0
+python annotated-doc 0.0.5
+python annotated-types 0.8.0
+python anyio 4.15.1
+python attrs 26.1.0
+python beautifulsoup4 4.11.1
+python blis 0.7.11
+python catalogue 2.0.10
+python certifi 2026.7.22
+python cffi 2.1.1
+python charset-normalizer 2.0.12
+python cleantext 1.1.4
+python click 8.5.0
+python cloudpathlib 0.16.0
+python cloudpickle 3.1.2
+python colorama 0.4.6
+python coloredlogs 15.0.1
+python commonmark 0.9.2
+python confection 0.1.5
+python contourpy 1.3.2
+python cryptography 50.0.1
+python cycler 0.12.1
+python cymem 2.0.13
+python defusedxml 0.7.1
+python en-core-web-lg 3.7.1
+python en-core-web-sm 3.7.1
+python env 0.1.0
+python exceptiongroup 1.3.1
+python faiss 1.14.3
+python fastapi 0.141.1
+python ffmpy 1.0.0
+python filelock 4.0.1
+python flatbuffers 25.12.19
+python fonttools 4.65.0
+python fsspec 2026.9.0
+python gdown 6.4.0
+python gradio 4.26.0
+python gradio_client 0.15.1
+python gym 0.24.0
+python gym-notices 0.1.0
+python h11 0.16.0
+python hf-xet 1.6.0
+python httpcore 1.0.9
+python httpx 0.28.1
+python huggingface_hub 0.36.2
+python humanfriendly 10.0
+python idna 3.20
+python importlib_resources 6.5.2
+python iniconfig 2.3.0
+python itsdangerous 2.2.0
+python joblib 1.6.0
+python jsonschema 4.26.0
+python jsonschema-specifications 2025.9.1
+python kiwisolver 1.5.1
+python langcodes 3.5.1
+python lightgbm 4.7.0
+python matplotlib 3.10.9
+python mpmath 1.3.0
+python msgpack 1.2.2
+python murmurhash 1.0.15
+python narwhals 2.26.0
+python networkx 3.4.2
+python nltk 3.10.3
+python nmslib 2.1.2
+python numpy 1.26.4
+python nvidia-cublas-cu12 12.4.5.8
+python nvidia-cuda-cupti-cu12 12.4.127
+python nvidia-cuda-nvrtc-cu12 12.4.127
+python nvidia-cuda-runtime-cu12 12.4.127
+python nvidia-cudnn-cu12 9.1.0.70
+python nvidia-cufft-cu12 11.2.1.3
+python nvidia-curand-cu12 10.3.5.147
+python nvidia-cusolver-cu12 11.6.1.9
+python nvidia-cusparse-cu12 12.3.1.170
+python nvidia-cusparselt-cu12 0.6.2
+python nvidia-nccl-cu12 2.21.5
+python nvidia-nvjitlink-cu12 12.4.127
+python nvidia-nvtx-cu12 12.4.127
+python onnxruntime 1.23.2
+python orjson 3.12.0
+python outcome 1.3.0.post0
+python packaging 26.3
+python pandas 2.2.3
+python peft 0.17.0
+python pillow 10.4.0
+python pip 26.2.1
+python pluggy 1.6.0
+python preshed 3.0.13
+python protobuf 7.36.2
+python psutil 7.2.2
+python pyOpenSSL 26.4.0
+python pybind11 3.1.0
+python pycparser 3.0
+python pydantic 2.9.0
+python pydantic_core 2.23.2
+python pydub 0.25.1
+python pyjnius 1.7.0
+python pyparsing 3.3.2
+python pyserini 0.17.0
+python pytest 8.3.5
+python python-dateutil 2.9.0.post0
+python python-multipart 0.0.32
+python pytz 2026.3.post1
+python rank-bm25 0.2.2
+python ray 2.50.0
+python referencing 0.37.0
+python regex 2026.9.10
+python requests 2.27.1
+python requests-mock 1.12.1
+python rich 12.4.4
+python rpds-py 0.30.0
+python ruff 0.16.8
+python safetensors 0.8.0
+python scikit-learn 1.7.2
+python scipy 1.13.1
+python selenium 4.2.0
+python semantic-version 2.10.0
+python sentencepiece 0.2.2
+python setuptools 83.0.0
+python shellingham 1.5.4
+python six 1.17.0
+python smart-open 6.4.0
+python sniffio 1.3.1
+python sortedcontainers 2.4.0
+python soupsieve 2.9.2
+python spacy 3.7.2
+python spacy-legacy 3.0.12
+python spacy-loggers 1.0.5
+python srsly 2.5.3
+python starlette 1.6.0
+python sympy 1.13.1
+python thefuzz 0.19.0
+python thinc 8.2.4
+python threadpoolctl 3.7.0
+python tokenizers 0.21.4
+python tomli 2.4.1
+python tomlkit 0.12.0
+python torch 2.6.0
+python tqdm 4.64.0
+python train 0.0.5
+python transformers 4.51.1
+python trio 0.34.0
+python trio-websocket 0.12.2
+python triton 3.2.0
+python typer 0.9.4
+python typing-inspection 0.4.4
+python typing_extensions 4.16.0
+python tzdata 2026.4
+python urllib3 1.26.20
+python urllib3-secure-extra 0.1.0
+python uvicorn 0.53.0
+python wasabi 1.1.3
+python weasel 0.3.4
+python websockets 11.0.3
+python wheel 0.47.0
+python wsproto 1.3.2
