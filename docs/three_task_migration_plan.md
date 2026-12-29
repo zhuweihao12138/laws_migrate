@@ -20,7 +20,7 @@
 | export_env.sh、locks/、patches/ | 在源机器导出环境清单、构建信息、补丁和校验值 |
 | setup.sh、paths.sh、verify.sh | 安装、统一设置路径、检查环境和数据 |
 | grpo_trainer/、gigpo_trainer/ | 按原方法目录复制 6 个训练和 6 个续训脚本，沿用原文件名 |
-| var/envs/、var/runtime/ | 两个 Conda 环境、运行时依赖、项目内安装工具 |
+| var/envs/、var/tools/ | 两个 Conda 环境和项目内安装工具 |
 | var/data/、var/models/、var/cache/ | 数据、模型和缓存 |
 | var/runs/、var/checkpoints/、var/tmp/ | 实验记录、检查点、每次运行独立的临时目录 |
 
@@ -47,7 +47,8 @@
 1. 在源机器分别导出 paw310 和 verl-agent-webshop 的 Conda 显式清单、pip 包和来源、Python 补丁版本、Java、CUDA、驱动、动态库和可编辑安装路径。去掉下载凭据。记录项目代码版本、site-packages 本地修改及文件校验值，特别检查 fast_downward 加载 libdownward.so 的临时目录补丁。
 2. 在副本中处理可编辑安装和绝对路径，再用 conda-pack 或等效方式打包两个环境。私有存储提供带校验值的归档，支持预先传到项目内。目标机解包、修正前缀、重新指向当前项目并核对实际 import 路径。不能打包时用锁文件、固定构建的 wheel 和补丁重建。差异列入报告，禁止静默升级。
 3. 当前主环境基线为 Python 3.10、torch 2.8.0+cu129、vLLM 0.11.0+cu129、FlashAttention 2.8.3、Ray 2.50.0、Transformers 4.55.2、SwanLab 0.10.1、ALFWorld 0.4.2、TextWorld 1.7.0。WebShop 使用独立 Python 3.10、Ray 2.50.0、Pyserini 0.17.0 和 Transformers 4.51.1。实施时重新导出完整清单。
-4. 默认不下载或迁移 `.runtime/webshop-torch-cpu`。保留 verl-agent-webshop 自带的 `torch 2.6.0+cu124`。本机在 GPU 不可见时已验证线程设置、随机种子和 CPU 张量操作。迁移验收时确认 Ray worker 实际加载的 Torch 路径，并测试 WebShop 重置、搜索和点击。Search 检索服务仍单独迁移 `.runtime/faiss-gpu-cu12` 中的 `faiss-gpu-cu12 1.14.1.post1`。主训练环境 paw310 保持不变。
+4. 默认不下载或迁移 `.runtime/webshop-torch-cpu`。保留 verl-agent-webshop 自带的 `torch 2.6.0+cu124`。本机在 GPU 不可见时已验证线程设置、随机种子和 CPU 张量操作。迁移验收时确认 Ray worker 实际加载的 Torch 路径，并测试 WebShop 重置、搜索和点击。
+5. Search 直接加载 paw310 中的 FAISS。在线安装使用 locks 中的 1.14.1 wheel，打包时只迁移两个环境。新服务器执行 `CUDA_VISIBLE_DEVICES=0,1 bash examples/three_datasets/verify.sh faiss`，核对模块路径，并在检索卡上将 1024 条 768 维向量按 FP16 分片，验证查询结果和分数。该检查也在完整验收和训练冒烟测试中执行。源机器两张 RTX 6000D 已通过，其他架构需在目标机器验证。
 5. 比较两机包版本、构建、补丁及关键文件哈希，实际跑 GPU 算子和检索。只有通过这些检查后才标记环境匹配。硬件、驱动及系统库差异单独报告，不能承诺训练数值逐位一致。
 
 ## 4. 下载并校验资源

@@ -3,7 +3,21 @@ set -euo pipefail
 source "$(dirname "$0")/paths.sh"
 cd "$ROOT"
 
+verify_faiss() {
+    (
+        ulimit -c 0
+        export CUDA_VISIBLE_DEVICES=${RETRIEVER_GPUS:-${CUDA_VISIBLE_DEVICES:-0,1}}
+        "$PAW/bin/python" -u "$D/verify_faiss.py"
+    )
+}
+
+if [[ ${1:-} == faiss ]]; then
+    verify_faiss
+    exit 0
+fi
+
 if [[ ${1:-} == smoke ]]; then
+    verify_faiss
     export TEST_FREQ=2 SAVE_FREQ=2 TEMP_SAVE_FREQ=-1 GRADIENT_DIAGNOSTICS_INTERVAL=2
     export PROJECT_NAME=migration_smoke
     export ALFWORLD_VAL_DATA_SIZE=8 ALFWORLD_VAL_BATCH_SIZE=8 WEBSHOP_VAL_DATA_SIZE=16 WEBSHOP_VAL_BATCH_SIZE=16
@@ -55,6 +69,6 @@ for folder in (Path(os.environ["MODEL_PATH"]), Path(os.environ["SEARCH_ASSETS_DI
     for name in ("model.safetensors", "config.json", "tokenizer.json"):
         assert (folder / name).stat().st_size > 0
 PY
-PYTHONPATH="$SEARCH_FAISS_DIR:$PYTHONPATH" "$PAW/bin/python" -c 'import faiss; assert faiss.get_num_gpus() and faiss.StandardGpuResources()'
+verify_faiss
 bash "$D/test_webshop_gpu.sh"
 echo "Migration checks passed"

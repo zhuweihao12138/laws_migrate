@@ -60,7 +60,6 @@ GRADIENT_DIAGNOSTICS_ENABLED=${GRADIENT_DIAGNOSTICS_ENABLED:-True}
 GRADIENT_DIAGNOSTICS_INTERVAL=${GRADIENT_DIAGNOSTICS_INTERVAL:-20}
 export VLLM_ATTENTION_BACKEND=${VLLM_ATTENTION_BACKEND:-FLASH_ATTN}
 export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0,1,6,7}
-export SEARCH_FAISS_DIR=${SEARCH_FAISS_DIR:-"$PWD/.runtime/faiss-gpu-cu12"}
 export PYTHONUNBUFFERED=1
 export SWANLAB_MODE=${SWANLAB_MODE:-cloud}
 export SWANLAB_LOG_DIR=${SWANLAB_LOG_DIR:-/tmp/$USER/swanlog}
@@ -94,9 +93,6 @@ prepare_retriever() {
     local assets=${SEARCH_ASSETS_DIR:-data/searchR1}
     local retriever_gpus=${RETRIEVER_GPUS:-$CUDA_VISIBLE_DEVICES}
     local retriever_env=()
-    if [[ -n ${SEARCH_FAISS_DIR:-} ]]; then
-        retriever_env+=(PYTHONPATH="$SEARCH_FAISS_DIR${PYTHONPATH:+:$PYTHONPATH}")
-    fi
     if [[ -n ${VERL_GPU_RESERVATION_SOCKET:-} ]]; then
         local gpu reserved_gpus=()
         local -a retriever_gpu_ids

@@ -85,9 +85,6 @@ prepare_retriever() {
     local retriever_gpus=${RETRIEVER_GPUS:-$CUDA_VISIBLE_DEVICES}
     local faiss_args=(--faiss_gpu)
     local retriever_env=()
-    if [[ -n ${SEARCH_FAISS_DIR:-} ]]; then
-        retriever_env+=(PYTHONPATH="$SEARCH_FAISS_DIR${PYTHONPATH:+:$PYTHONPATH}")
-    fi
     case "${SEARCH_INDEX_MODE:-shared_gpu}" in
         shared_gpu) ;;
         cpu)

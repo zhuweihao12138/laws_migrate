@@ -15,7 +15,6 @@ export SEARCH_ASSETS_DIR=${SEARCH_ASSETS_DIR:-"$DATA_HOME/searchR1"}
 export SEARCH_INDEX_PATH=${SEARCH_INDEX_PATH:-"$SEARCH_ASSETS_DIR/e5_Flat.index"}
 export SEARCH_TRAIN_DATA=${SEARCH_TRAIN_DATA:-"$DATA_HOME/searchR1_processed_direct/train.parquet"}
 export SEARCH_VAL_DATA=${SEARCH_VAL_DATA:-"$DATA_HOME/searchR1_processed_direct/test.parquet"}
-export SEARCH_FAISS_DIR=${SEARCH_FAISS_DIR:-"$RUN_ROOT/runtime/faiss-gpu-cu12"}
 PAW="$CONDA_ENVS_PATH/paw310"
 WEB="$CONDA_ENVS_PATH/verl-agent-webshop"
 SITE="$ROOT/agent_system/environments/env_package/webshop/webshop"
@@ -25,4 +24,4 @@ export PYTHONPATH="$ROOT:$ROOT/agent_system/environments/env_package/search/thir
 if [[ -x $PAW/bin/python ]]; then
     export PATH="$PAW/bin:$PATH" CONDA_PREFIX="$PAW"
 fi
-mkdir -p "$HOME" "$XDG_CACHE_HOME" "$TMPDIR" "$RUN_ROOT"/{tools,bundle,envs,runtime,locks}
+mkdir -p "$HOME" "$XDG_CACHE_HOME" "$TMPDIR" "$RUN_ROOT"/{tools,bundle,envs,locks}

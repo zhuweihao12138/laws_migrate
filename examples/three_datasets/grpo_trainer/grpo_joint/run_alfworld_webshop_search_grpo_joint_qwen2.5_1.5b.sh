@@ -151,10 +151,6 @@ prepare_retriever() {
     local assets=${SEARCH_ASSETS_DIR:-data/searchR1}
     local retriever_gpus=${RETRIEVER_GPUS:-$CUDA_VISIBLE_DEVICES}
     local retriever_env=()
-    local faiss_dir=${SEARCH_FAISS_DIR-}
-    if [[ -n $faiss_dir ]]; then
-        retriever_env+=(PYTHONPATH="$faiss_dir${PYTHONPATH:+:$PYTHONPATH}")
-    fi
     if [[ -n ${VERL_GPU_RESERVATION_SOCKET:-} ]]; then
         local gpu reserved_gpus=()
         local -a retriever_gpu_ids

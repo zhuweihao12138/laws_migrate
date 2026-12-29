@@ -23,6 +23,5 @@ for env in paw310 verl-agent-webshop; do
     fi
 done
 [[ ${1:-} == pack ]] || exit 0
-tar -czf "$B/faiss.tar.gz" -C .runtime faiss-gpu-cu12
 cd "$B"
-sha256sum paw310.tar.gz verl-agent-webshop.tar.gz faiss.tar.gz > "$D/locks/env.sha256"
+sha256sum paw310.tar.gz verl-agent-webshop.tar.gz > "$D/locks/env.sha256"

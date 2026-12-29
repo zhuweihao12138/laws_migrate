@@ -21,6 +21,7 @@ CUDA_VISIBLE_DEVICES=0,1 bash "$D/setup.sh" all
 | `bash "$D/setup.sh" env` | 从显式构建清单和固定版本恢复环境 |
 | `bash "$D/setup.sh" data` | 准备三个任务、策略模型和检索资源 |
 | `bash "$D/setup.sh" verify` | 对比环境，检查模型、数据和 GPU 检索 |
+| `CUDA_VISIBLE_DEVICES=0,1 bash "$D/verify.sh" faiss` | 单独测试 Search 的 FP16 分片索引和查询，无需下载大索引 |
 | `CUDA_VISIBLE_DEVICES=0,1 bash "$D/verify.sh" smoke` | 两组实际训练，各跑两步再恢复一步，有验证和保存开销 |
 
 ## 启动与恢复
@@ -42,7 +43,8 @@ RESUME_CKPT="$D/var/checkpoints/项目名/实验名/global_step_20" bash "${scri
 
 ## 文件位置与复现范围
 
-- var/envs 和 var/runtime 存放环境和 GPU FAISS。WebShop 使用自身 Torch，不需要单独安装 CPU Torch。
+- Search 使用 var/envs/paw310 内的 FAISS。在线安装使用 locks 中校验过的 wheel，归档恢复直接使用环境内的版本。旧安装无需删除额外目录，请确认没有在 PYTHONPATH 中手动加入其他 FAISS。WebShop 使用自身 Torch，不需要单独安装 CPU Torch。
+- 检索测试优先使用 RETRIEVER_GPUS，其次使用 CUDA_VISIBLE_DEVICES，默认用 0,1。若出现 CUDA 209，请检查输出的模块路径和目标卡架构，换用支持目标卡的 FAISS 构建后重新验收。小索引测试不验证完整索引的显存容量。
 - var/models、var/data、var/cache 存放模型、数据和缓存。WebShop 仍从项目内 agent_system/environments/env_package/webshop/webshop 下的 data 和 search_engine 读取商品数据与索引。
 - var/runs 存放训练日志、检索日志、SwanLab、Hydra 和梯度信息。var/checkpoints 存放检查点。var/tmp 和 var/t 用于临时文件。系统共享内存和驱动日志可能在项目外。
 - 版本清单按源机器导出。验收会报告包名、版本或构建差异。版本一致不保证本地补丁、驱动或训练数值完全相同。公开源无法提供原构建时，可在原机执行 `bash "$D/export_env.sh" pack`，把生成的 var/bundle 和 locks/env.sha256 私下传至新克隆，空环境目录下执行 `bash "$D/setup.sh" all pack`。环境归档不应上传 GitHub。

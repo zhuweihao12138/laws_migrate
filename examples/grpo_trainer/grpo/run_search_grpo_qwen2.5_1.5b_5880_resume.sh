@@ -23,7 +23,6 @@ ulimit -n 65536 2>/dev/null || true
 export VLLM_ATTENTION_BACKEND=${VLLM_ATTENTION_BACKEND:-FLASH_ATTN}
 export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-6,7}
 export SEARCH_INDEX_MODE=${SEARCH_INDEX_MODE:-shared_gpu}
-export SEARCH_FAISS_DIR=${SEARCH_FAISS_DIR:-"$PWD/.runtime/faiss-gpu-cu12"}
 export VLLM_GPU_MEMORY_UTILIZATION=${VLLM_GPU_MEMORY_UTILIZATION:-0.3}
 export PYTHONUNBUFFERED=1
 export SWANLAB_MODE=${SWANLAB_MODE:-cloud}
@@ -82,9 +81,6 @@ prepare_retriever() {
     local retriever_gpus=${RETRIEVER_GPUS:-$CUDA_VISIBLE_DEVICES}
     local faiss_args=(--faiss_gpu)
     local retriever_env=()
-    if [[ -n ${SEARCH_FAISS_DIR:-} ]]; then
-        retriever_env+=(PYTHONPATH="$SEARCH_FAISS_DIR${PYTHONPATH:+:$PYTHONPATH}")
-    fi
     case "${SEARCH_INDEX_MODE:-shared_gpu}" in
         shared_gpu) ;;
         cpu)
