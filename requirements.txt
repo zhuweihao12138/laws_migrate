@@ -8,7 +8,7 @@ hydra-core
 liger-kernel
 # Keep the scientific Python stack on NumPy 1.x. Gym 0.24 and the WebShop
 # search dependencies are not compatible with NumPy 2.x.
-numpy==1.26.4
+numpy==2.2.6
 pandas
 peft
 pyarrow>=19.0.0
