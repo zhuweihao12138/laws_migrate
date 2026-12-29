@@ -17,7 +17,7 @@ pylatexenc
 pre-commit
 ray[default]
 # tensordict<=0.6.2
-tensordict<=0.10.0
+tensordict<=0.16.2
 torchdata
 # transformers==4.51.1
 transformers==4.55.2
